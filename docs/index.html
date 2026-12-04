@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sample responses, local setup, and verified Minikube rollout results for Tiny HTTP Service.">
+  <title>Tiny HTTP Service</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f2f5f7;
+      --ink: #15232e;
+      --muted: #465963;
+      --line: #cbd6db;
+      --teal: #0b6354;
+      --terminal: #12242d;
+      --code: #b0f2db;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font: 100%/1.55 system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); }
+    .wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+    a { color: var(--teal); text-underline-offset: .24em; }
+    a:hover { text-decoration-thickness: .14em; }
+    :focus-visible { outline: 3px solid #1a8470; outline-offset: 4px; }
+    code { font-family: var(--mono); }
+    h1, h2, p { margin: 0; }
+    h2 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -.025em; }
+
+    header { border-bottom: 1px solid var(--line); }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: .5rem 1rem;
+      min-height: 4.5rem;
+      padding-block: .75rem;
+      font-size: .875rem;
+    }
+    .project-name { font: 650 .875rem/1.5 var(--mono); }
+    nav a { font-weight: 650; }
+
+    .hero { display: grid; gap: 2rem; padding-block: clamp(2.5rem, 7vw, 5.25rem) 2.5rem; }
+    .intro { align-self: center; }
+    h1 { max-width: 10ch; font-size: clamp(2.8rem, 7vw, 5.1rem); line-height: .97; letter-spacing: -.07em; }
+    .intro p { max-width: 33ch; margin-top: 1.15rem; color: var(--muted); font-size: 1.125rem; }
+    .responses { min-width: 0; background: var(--terminal); border-radius: 1rem; padding: clamp(1rem, 3vw, 1.6rem); color: #f4f9fb; }
+    .responses > p { margin-top: .4rem; color: #c5d7dd; }
+    .response { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #42606a; }
+    .response h3 { margin: 0 0 .3rem; font-size: .9375rem; }
+    .response pre { margin: 0; color: var(--code); font-size: .875rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+    .rollout { display: grid; gap: 1.2rem; padding: 1.4rem 0; border-block: 1px solid var(--line); }
+    .rollout p { margin-top: .4rem; color: var(--muted); }
+    .rollout dl { display: flex; flex-wrap: wrap; gap: 1.1rem 2rem; margin: 0; }
+    .rollout dl div { display: grid; }
+    .rollout dt { font-size: .875rem; color: var(--muted); }
+    .rollout dd { grid-row: 1; margin: 0; color: var(--teal); font-size: 2rem; font-weight: 750; line-height: 1.1; }
+
+    .start { padding-block: 2.2rem 3.4rem; }
+    .start p { margin-top: .45rem; color: var(--muted); }
+    .command {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      padding: .85rem 1rem;
+      margin-block: .9rem;
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+      background: #fff;
+    }
+    .command code { overflow-wrap: anywhere; }
+    button {
+      border: 1px solid var(--teal);
+      border-radius: .4rem;
+      padding: .38rem .7rem;
+      background: #e9f5f0;
+      color: #084f42;
+      font: 650 .875rem/1.4 system-ui, sans-serif;
+      cursor: pointer;
+    }
+    button:hover { background: #d7efe5; }
+
+    @media (min-width: 48rem) {
+      .wrap { width: min(100% - 5rem, 68rem); }
+      .hero { grid-template-columns: 1fr 1fr; }
+      .rollout { grid-template-columns: 1fr auto; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Project">
+      <span class="project-name">tiny-http-rollout</span>
+      <a href="https://github.com/pandey-raghvendra/tiny-http-rollout">View source on GitHub</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <div class="intro">
+        <h1>Tiny HTTP Service</h1>
+        <p>A two-endpoint Python API you can start with Docker Compose, with a rolling update tested on Minikube.</p>
+      </div>
+      <section class="responses" aria-labelledby="responses-title">
+        <h2 id="responses-title">Sample API responses</h2>
+        <p>Run the service locally to make live requests.</p>
+        <div class="response">
+          <h3><code>GET /health</code></h3>
+          <pre><code>{"status": "ok"}</code></pre>
+        </div>
+        <div class="response">
+          <h3><code>GET /hello</code></h3>
+          <pre><code>{"message": "Hello, world!"}</code></pre>
+        </div>
+      </section>
+    </div>
+    <section class="rollout" aria-labelledby="rollout-title">
+      <div>
+        <h2 id="rollout-title">Minikube rollout result</h2>
+        <p>The probe sent requests before, during, and after the update from version 1.0 to 2.0.</p>
+      </div>
+      <dl>
+        <div><dt>Successful requests</dt><dd>260</dd></div>
+        <div><dt>Failed requests</dt><dd>0</dd></div>
+      </dl>
+    </section>
+    <section class="start" aria-labelledby="start-title">
+      <h2 id="start-title">Run it locally</h2>
+      <p>Clone the repository, start Docker, and run this from the project folder.</p>
+      <div class="command">
+        <code id="start-command">docker compose up --build --wait</code>
+        <button type="button" id="copy-command" hidden>Copy command</button>
+      </div>
+      <p><a href="https://github.com/pandey-raghvendra/tiny-http-rollout#minikube-and-a-rolling-update">Reproduce the rollout</a></p>
+      <p id="copy-status" role="status"></p>
+    </section>
+  </main>
+  <script>
+    const copyButton = document.getElementById('copy-command');
+    const copyStatus = document.getElementById('copy-status');
+    if (navigator.clipboard) {
+      copyButton.hidden = false;
+      copyButton.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(document.getElementById('start-command').textContent);
+          copyStatus.textContent = 'Command copied.';
+        } catch {
+          copyStatus.textContent = 'Select the command to copy it.';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

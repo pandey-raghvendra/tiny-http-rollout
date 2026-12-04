@@ -1,5 +1,7 @@
 # Tiny HTTP service
 
+[Open the GitHub Pages demo](https://pandey-raghvendra.github.io/tiny-http-rollout/) for sample responses, the Minikube rollout result, and the local start command.
+
 Requires a running local Docker Engine with Docker Compose. The first build may download the public Python base image. The service runs locally and needs no cloud account, payment card, or credentials.
 
 ## Start and check health
