@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+/.env
+/.minikube-kubeconfig
+/tiny-http-service.zip
+/tiny-http-service.pyz
+/tiny-http-service-compose.zip
